@@ -18,6 +18,6 @@ jobs:
           FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
         run: |
           for file in aichi.html gifu.html mie.html; do
-            curl --fail --show-error --silent --user "$FTP_USERNAME:$FTP_PASSWORD" --upload-file "$file" "ftp://$FTP_HOST$FTP_SERVER_DIR$file"
+            curl --fail --show-error --silent --user "$FTP_USERNAME:$FTP_PASSWORD" --upload-file "$file" "ftp://$FTP_HOST/$file"
             echo "uploaded $file"
           done
